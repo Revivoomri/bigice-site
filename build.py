@@ -3,7 +3,7 @@ import json, os, shutil, urllib.parse, datetime, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'dist')
-DOMAIN = 'https://www.big-ice.co.il'
+DOMAIN = 'https://www.bigice.co.il'
 WA = '972552833957'
 WA_SHOW = '055-283-3957'
 TEL = '+972526248387'
