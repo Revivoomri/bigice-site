@@ -166,7 +166,7 @@ def page(path, title, desc, body, page_name, ld=(), crumbs=None):
   <div class="wrap">
     <div class="cols">
       <div><h4>BIG ICE ביג אייס</h4><p>מפעל קרח בוטיק בשרון. קרח שקוף ממים מסוננים, בשקיות של 2 ו-5 ק"ג.</p>
-        <p>וואטסאפ להזמנות: <a href="{w}">{WA_SHOW}</a><br>טלפון: <a href="tel:{TEL}">{TEL_SHOW}</a><br>א'-ה' 7:00-22:00, ו' 7:00-15:00</p></div>
+        <p>וואטסאפ להזמנות: <a href="{w}">{WA_SHOW}</a><br>טלפון: <a href="tel:{TEL}">{TEL_SHOW}</a><br>א'-ה' 8:00-22:00, ו' 8:00-15:00</p></div>
       <div><h4>שירותים</h4><ul>{svc_links}</ul></div>
       <div><h4>אזורי משלוח</h4><ul>{city_links}</ul></div>
     </div>
@@ -204,14 +204,14 @@ business_ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id"
   "description": "מפעל קרח בוטיק: קרח שקוף ממים מסוננים, שקיות 2 ו-5 ק\"ג, משלוחים לעסקים, לאירועים ולבתים.",
   "url": DOMAIN + "/", "telephone": TEL, "priceRange": "₪", "image": DOMAIN + "/og.jpg", "logo": DOMAIN + "/logo.png",
   "sameAs": ["https://www.facebook.com/bigice.il"],
-  "address": {"@type": "PostalAddress", "streetAddress": "שרונה מרקט, קרליבך 1", "addressLocality": "תל אביב-יפו", "addressCountry": "IL"},
+  "address": {"@type": "PostalAddress", "streetAddress": "הארבעה 19", "addressLocality": "תל אביב-יפו", "addressCountry": "IL"},
   "areaServed": [c[1] for c in CITIES] + ["עמק חפר"],
   "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "07:00", "closes": "22:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "07:00", "closes": "15:00"}],
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "22:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "15:00"}],
   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "שקיות קרח", "itemListElement": [
-    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "שקית קרח 2 ק\"ג"}, "price": "7", "priceCurrency": "ILS"},
-    {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "שקית קרח 5 ק\"ג"}, "price": "15", "priceCurrency": "ILS"}]}}
+    {"@type": "Product", "name": "שקית קרח 2 ק\"ג", "offers": {"@type": "Offer", "price": "7", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}},
+    {"@type": "Product", "name": "שקית קרח 5 ק\"ג", "offers": {"@type": "Offer", "price": "15", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}}]}}
 area_list = ''.join(f'<li><a href="/delivery/{c[0]}/">{c[1]}</a></li>' for c in CITIES)
 home_body = f'''
 <section class="band ice">
