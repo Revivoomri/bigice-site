@@ -210,8 +210,8 @@ business_ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id"
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "08:00", "closes": "22:00"},
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "15:00"}],
   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "שקיות קרח", "itemListElement": [
-    {"@type": "Product", "name": "שקית קרח 2 ק\"ג", "offers": {"@type": "Offer", "price": "7", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}},
-    {"@type": "Product", "name": "שקית קרח 5 ק\"ג", "offers": {"@type": "Offer", "price": "15", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}}]}}
+    {"@type": "Product", "name": "שקית קרח 2 ק\"ג", "description": "שקית קוביות קרח של 2 ק\"ג ממים שעוברים סינון ב-4 שלבים וריכוך לפני ההקפאה.", "image": DOMAIN + "/bag-2kg.jpg", "brand": {"@type": "Brand", "name": "BIG ICE"}, "offers": {"@type": "Offer", "price": "7", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}},
+    {"@type": "Product", "name": "שקית קרח 5 ק\"ג", "description": "שקית קוביות קרח של 5 ק\"ג ממים שעוברים סינון ב-4 שלבים וריכוך לפני ההקפאה.", "image": DOMAIN + "/bags-freezer.jpg", "brand": {"@type": "Brand", "name": "BIG ICE"}, "offers": {"@type": "Offer", "price": "15", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}}]}}
 area_list = ''.join(f'<li><a href="/delivery/{c[0]}/">{c[1]}</a></li>' for c in CITIES)
 home_body = f'''
 <section class="band ice">
@@ -576,6 +576,7 @@ css = open(os.path.join(ROOT, 'base.css'), encoding='utf-8').read() + CSS_EXTRA
 open(os.path.join(OUT, 'styles.css'), 'w', encoding='utf-8').write(css)
 open(os.path.join(OUT, 'favicon.svg'), 'w', encoding='utf-8').write(FAVICON)
 shutil.copy(os.path.join(ROOT,'logo.png'), os.path.join(OUT, 'logo.png')); shutil.copy(os.path.join(ROOT,'og.jpg'), os.path.join(OUT,'og.jpg'))
+for _img in ('bag-2kg.jpg', 'bags-freezer.jpg'): shutil.copy(os.path.join(ROOT, _img), os.path.join(OUT, _img))
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for path in pages:
