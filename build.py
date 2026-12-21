@@ -16,7 +16,7 @@ def wa(page):
 
 NAV = [('/ice-for-events/', 'לאירועים'), ('/ice-for-bars-restaurants/', 'לברים ומסעדות'),
        ('/ice-wholesale/', 'לחנויות וסיטונאים'), ('/ice-home-delivery/', 'משלוח הביתה'),
-       ('/how-much-ice/', 'מחשבון קרח'), ('/smart-freezer/', 'מקפיא חכם')]
+       ('/clear-ice-cocktails/', 'קרח צלול'), ('/how-much-ice/', 'מחשבון קרח'), ('/smart-freezer/', 'מקפיא חכם')]
 
 CITIES = [
   # slug, name, nearest point, one-of-a-kind intro, extra para, nearby
@@ -90,6 +90,9 @@ footer h4{font:600 15px Heebo,sans-serif;margin:0 0 8px;color:var(--ink)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin:4px 0}
 footer a{color:var(--soft)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,1.5vw,14px);margin:20px 0}
+.gallery img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:clamp(8px,1.5vw,16px);display:block}
+.badge{display:inline-block;background:var(--teal);color:#fff;font:600 14px Heebo,sans-serif;border-radius:999px;padding:4px 12px;margin-bottom:8px}
 """
 
 FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0e2a4f"/><path d="M32 10 52 21v22L32 54 12 43V21z" fill="#1aa9b0" stroke="#d9f2fa" stroke-width="3"/><path d="M12 21l20 11 20-11M32 32v22" stroke="#d9f2fa" stroke-width="3" fill="none"/></svg>'
@@ -211,7 +214,8 @@ business_ld = {"@context": "https://schema.org", "@type": "LocalBusiness", "@id"
     {"@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "08:00", "closes": "15:00"}],
   "hasOfferCatalog": {"@type": "OfferCatalog", "name": "שקיות קרח", "itemListElement": [
     {"@type": "Product", "name": "שקית קרח 2 ק\"ג", "description": "שקית קוביות קרח של 2 ק\"ג ממים שעוברים סינון ב-4 שלבים וריכוך לפני ההקפאה.", "image": DOMAIN + "/bag-2kg.jpg", "brand": {"@type": "Brand", "name": "BIG ICE"}, "offers": {"@type": "Offer", "price": "7", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}},
-    {"@type": "Product", "name": "שקית קרח 5 ק\"ג", "description": "שקית קוביות קרח של 5 ק\"ג ממים שעוברים סינון ב-4 שלבים וריכוך לפני ההקפאה.", "image": DOMAIN + "/bags-freezer.jpg", "brand": {"@type": "Brand", "name": "BIG ICE"}, "offers": {"@type": "Offer", "price": "15", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}}]}}
+    {"@type": "Product", "name": "שקית קרח 5 ק\"ג", "description": "שקית קוביות קרח של 5 ק\"ג ממים שעוברים סינון ב-4 שלבים וריכוך לפני ההקפאה.", "image": DOMAIN + "/bags-freezer.jpg", "brand": {"@type": "Brand", "name": "BIG ICE"}, "offers": {"@type": "Offer", "price": "15", "priceCurrency": "ILS", "availability": "https://schema.org/InStock"}},
+    {"@type": "Product", "name": "קוביית קרח צלול 5×5 ס\"מ", "description": "קוביית קרח צלולה לקוקטיילים ולוויסקי, 5×5 ס\"מ, נמכרת בשקית של 10 קוביות.", "image": DOMAIN + "/clear-ice-cubes.jpg", "brand": {"@type": "Brand", "name": "BIG ICE"}, "offers": {"@type": "Offer", "price": "3.5", "priceCurrency": "ILS", "availability": "https://schema.org/LimitedAvailability"}}]}}
 area_list = ''.join(f'<li><a href="/delivery/{c[0]}/">{c[1]}</a></li>' for c in CITIES)
 home_body = f'''
 <section class="band ice">
@@ -250,6 +254,7 @@ home_body = f'''
     <div class="grid">
       <div class="card"><h3>שקית קרח 2 ק"ג</h3><div class="price">7 ₪</div><p>לבית, לפיקניק, לצידנית ולמסיבה קטנה.</p></div>
       <div class="card"><h3>שקית קרח 5 ק"ג</h3><div class="price">15 ₪</div><p>השקית של הברים, המסעדות והאירועים.</p></div>
+      <div class="card"><span class="badge">חדש</span><h3><a href="/clear-ice-cocktails/">קרח צלול לקוקטיילים</a></h3><div class="price">3.5 ₪</div><p>לקובייה 5×5 ס"מ, שקופה לגמרי. שקית של 10 קוביות. בתיאום זמינות מראש.</p></div>
       <div class="card"><h3><a href="/smart-freezer/">מקפיא חכם 24/7</a></h3><div class="price">5 ₪ לק"ג</div><p>מקפיאי BIG ICE בשירות עצמי: פותחים בכרטיס אשראי, לוקחים כמה שצריך ומשלמים לפי משקל.</p></div>
       <div class="card"><h3><a href="/ice-for-events/">קרח לאירועים</a></h3><div class="price" style="font-size:22px">הצעת מחיר</div><p>חתונות, בר מצווה, אירועי חברה וכנסים, כולל מקפיאים זמניים לפי הצורך.</p></div>
       <div class="card"><h3><a href="/ice-for-bars-restaurants/">הזמנה קבועה לעסק</a></h3><div class="price" style="font-size:22px">מחירון עסקים</div><p>יום אספקה קבוע, מקפיא בהשאלה ומחיר לפי היקף. מינימום 10 שקיות לבר או מסעדה.</p></div>
@@ -364,6 +369,8 @@ bar_body = f'''
     <div class="card"><h3>אספקה קבועה</h3><p>יום וחלון שעות קבועים לפי האזור, לפני פתיחת המשמרת.</p></div>
     <div class="card"><h3>מקפיא בהשאלה</h3><p>להזמנה קבועה אנחנו מציבים מקפיא בעסק, בלי עלות קנייה.</p></div>
   </div>
+  <h2>חדש: קרח צלול לקוקטיילים</h2>
+  <p>קוביות קרח צלולות לגמרי בגודל 5×5 ס"מ, לוויסקי, לנגרוני ולקוקטיילים שמוגשים על קובייה אחת. כך הכוס נראית כמו בבר קוקטיילים מוביל. <a href="/clear-ice-cocktails/">לפרטים ומחירים</a>.</p>
   <h2>איך עובדת הזמנה קבועה</h2>
   <ol>
     <li>שולחים בוואטסאפ את שם העסק, הכתובת וכמה שקיות בערך יוצאות בשבוע.</li>
@@ -467,6 +474,54 @@ pages['/smart-freezer/'] = page('/smart-freezer/', 'מקפיא קרח חכם 24/
   'מקפיא הקרח החכם של BIG ICE: שירות עצמי 24/7, תשלום בכרטיס אשראי לפי משקל – 5 ₪ לק"ג. בעלי מתחמים? אנחנו מציבים, ממלאים ומתחזקים.',
   sf_body, 'מקפיא חכם', ld=[service_ld('מקפיא קרח חכם בשירות עצמי', 'מכירת קרח 24/7 לפי משקל בתשלום בכרטיס', '/smart-freezer/')],
   crumbs=[('/', 'דף הבית'), ('/smart-freezer/', 'מקפיא חכם')])
+
+# ---------- קרח צלול לקוקטיילים ----------
+cl_faq = [
+  ('מה ההבדל בין קרח צלול לקרח רגיל?', 'בקרח רגיל נלכדים בועות אוויר ומינרלים, ולכן הוא עכור. בקרח צלול המים קופאים כך שהבועות לא נשארות בתוך הקובייה, והתוצאה שקופה לגמרי. הקובייה גם צפופה וגדולה, ולכן נמסה לאט ומדללת את המשקה פחות.'),
+  ('כמה עולה קוביית קרח צלול?', '3.5 ₪ לקובייה של 5×5 ס"מ. הקוביות נמכרות בשקית של 10 קוביות (35 ₪). לברים ולאירועים עם כמויות גדולות – מחיר בוואטסאפ.'),
+  ('צריך להזמין מראש?', 'כן. הייצור של קרח צלול איטי יותר, ולכן צריך לוודא זמינות מראש בוואטסאפ לפני ההזמנה.'),
+  ('למה מתאימה קובייה של 5×5 ס"מ?', 'לכוס רוקס (כוס נמוכה): וויסקי, נגרוני, אולד פאשנד, ומשקאות שמוגשים על קובייה אחת גדולה. קובייה אחת מספיקה לכוס.'),
+  ('יהיו גם צורות אחרות?', 'כן. בקרוב יהיו גם כדורי קרח ומקלות של 10×3 ס"מ לכוסות גבוהות. רוצים לשמוע ראשונים? כתבו לנו בוואטסאפ.'),
+]
+cl_body = f'''
+<section class="band ice"><div class="wrap prose">
+  <span class="badge">מוצר חדש</span>
+  <h1>קרח צלול לקוקטיילים: קוביות 5×5 ס"מ שקופות לגמרי</h1>
+  <p class="lead" style="font-size:20px;color:var(--soft)">קובייה אחת גדולה ושקופה הופכת כל כוס להצגה. רואים דרכה את המשקה, היא נמסה לאט ושומרת על הטעם עד הלגימה האחרונה.</p>
+  {cta('קרח צלול לקוקטיילים', 'בדיקת זמינות והזמנה בוואטסאפ')}
+</div></section>
+<section class="band"><div class="wrap prose">
+  <div class="gallery">
+    <img src="/clear-ice-cubes.jpg" alt="קוביות קרח צלול 5 על 5 סנטימטר של BIG ICE על קרש עץ" width="900" height="1200" loading="lazy">
+    <img src="/clear-ice-hand.jpg" alt="קוביית קרח צלולה ביד, מול שקית BIG ICE קרח פרימיום" width="900" height="1200" loading="lazy">
+    <img src="/clear-ice-closeup.jpg" alt="תקריב של קוביית קרח שקופה – רואים דרכה את סיבי העץ" width="900" height="1200" loading="lazy">
+  </div>
+  <h2>מחיר</h2>
+  <table class="t"><thead><tr><th>מוצר</th><th>מחיר</th></tr></thead><tbody>
+  <tr><td>קוביית קרח צלול 5×5 ס"מ</td><td>3.5 ₪ לקובייה</td></tr>
+  <tr><td>שקית של 10 קוביות</td><td>35 ₪</td></tr>
+  </tbody></table>
+  <p class="small">הייצור מוגבל, ולכן יש לוודא זמינות מראש בוואטסאפ. לברים ולאירועים עם כמויות גדולות – מחיר לפי היקף.</p>
+  <h2>למה קרח צלול</h2>
+  <div class="grid">
+    <div class="card"><h3>נראה יוקרתי</h3><p>קובייה שקופה לגמרי, בלי ליבה לבנה ובלי בועות. המשקה נראה כמו בבר קוקטיילים מוביל.</p></div>
+    <div class="card"><h3>נמס לאט</h3><p>קובייה גדולה וצפופה עם פחות שטח מגע עם המשקה. הוויסקי או הנגרוני לא מתדללים תוך כמה דקות.</p></div>
+    <div class="card"><h3>טעם נקי</h3><p>מים שעוברים סינון ב-4 שלבים וריכוך לפני ההקפאה. בלי טעם ובלי ריח בכוס.</p></div>
+    <div class="card"><h3>קובייה אחת לכוס</h3><p>לכוס רוקס מספיקה קובייה אחת, כך שקל לחשב: כמה כוסות, כמה קוביות.</p></div>
+  </div>
+  <h2>למי זה מתאים</h2>
+  <p>ברי קוקטיילים וברי וויסקי, מסעדות שף, ברים ניידים ובר קוקטיילים באירוע, סדנאות קוקטיילים, וגם ערב טעימות וויסקי בבית. ברים שעובדים איתנו באופן קבוע יכולים לצרף קרח צלול לאספקה הקבועה – <a href="/ice-for-bars-restaurants/">ספק קרח לברים ומסעדות</a>.</p>
+  <h2>בקרוב</h2>
+  <p>כדורי קרח, ומקלות קרח של 10×3 ס"מ לכוסות גבוהות (היי-בול).</p>
+</div></section>
+<section class="band ice"><div class="wrap prose"><h2>שאלות על קרח צלול</h2>{faq_html(cl_faq)}
+{cta('קרח צלול לקוקטיילים', 'לבדיקת זמינות')}</div></section>'''
+pages['/clear-ice-cocktails/'] = page('/clear-ice-cocktails/', 'קרח צלול לקוקטיילים – קוביות 5×5 שקופות | BIG ICE',
+  'קרח צלול לקוקטיילים ולוויסקי: קוביות 5×5 ס"מ שקופות לגמרי שנמסות לאט, 3.5 ₪ לקובייה, שקית של 10 קוביות. לברים, לאירועים ולבית. בתיאום זמינות בוואטסאפ.',
+  cl_body, 'קרח צלול לקוקטיילים', ld=[{"@context": "https://schema.org", "@type": "Product", "name": "קוביית קרח צלול 5×5 ס\"מ",
+    "description": "קוביית קרח צלולה לקוקטיילים ולוויסקי, 5×5 ס\"מ, בשקית של 10 קוביות.", "image": [DOMAIN + "/clear-ice-cubes.jpg", DOMAIN + "/clear-ice-hand.jpg"],
+    "brand": {"@type": "Brand", "name": "BIG ICE"}, "offers": {"@type": "Offer", "price": "3.5", "priceCurrency": "ILS", "availability": "https://schema.org/LimitedAvailability", "seller": {"@id": BUSINESS_ID}}}, faq_ld(cl_faq)],
+  crumbs=[('/', 'דף הבית'), ('/clear-ice-cocktails/', 'קרח צלול לקוקטיילים')])
 
 # ---------- מחשבון ----------
 calc_faq = [
@@ -576,7 +631,7 @@ css = open(os.path.join(ROOT, 'base.css'), encoding='utf-8').read() + CSS_EXTRA
 open(os.path.join(OUT, 'styles.css'), 'w', encoding='utf-8').write(css)
 open(os.path.join(OUT, 'favicon.svg'), 'w', encoding='utf-8').write(FAVICON)
 shutil.copy(os.path.join(ROOT,'logo.png'), os.path.join(OUT, 'logo.png')); shutil.copy(os.path.join(ROOT,'og.jpg'), os.path.join(OUT,'og.jpg'))
-for _img in ('bag-2kg.jpg', 'bags-freezer.jpg'): shutil.copy(os.path.join(ROOT, _img), os.path.join(OUT, _img))
+for _img in ('bag-2kg.jpg', 'bags-freezer.jpg', 'clear-ice-cubes.jpg', 'clear-ice-hand.jpg', 'clear-ice-closeup.jpg'): shutil.copy(os.path.join(ROOT, _img), os.path.join(OUT, _img))
 open(os.path.join(OUT, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
 sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 for path in pages:
