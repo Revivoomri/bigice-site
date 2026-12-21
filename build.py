@@ -4,6 +4,9 @@ import json, os, shutil, urllib.parse, datetime, html
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'dist')
 DOMAIN = 'https://www.bigice.co.il'
+# Google Ads: מדידת קליקים על וואטסאפ (פעולת ההמרה 'BIG ICE – קליק לוואטסאפ', חשבון ע.ר עסקים)
+AW_ID = 'AW-950829094'
+AW_WA_CLICK = 'AW-950829094/Nv4gCNfFy9EdEKaAssUD'
 WA = '972552833957'
 WA_SHOW = '055-283-3957'
 TEL = '+972526248387'
@@ -151,6 +154,8 @@ def page(path, title, desc, body, page_name, ld=(), crumbs=None):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600;800&family=Assistant:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id={AW_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{AW_ID}');</script>
 {head_ld}
 </head>
 <body>
@@ -173,11 +178,12 @@ def page(path, title, desc, body, page_name, ld=(), crumbs=None):
       <div><h4>שירותים</h4><ul>{svc_links}</ul></div>
       <div><h4>אזורי משלוח</h4><ul>{city_links}</ul></div>
     </div>
-    © <span id="yr">2026</span> BIG ICE ביג אייס
+    © <span id="yr">2026</span> BIG ICE ביג אייס<br><small>האתר משתמש בעוגיות של Google Ads כדי למדוד פניות שמגיעות מהמודעות.</small>
   </div>
 </footer>
 <a class="wa" href="{w}" aria-label="הזמנה בוואטסאפ"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.8 14.8 0 0 0 5.7 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.3z"/></svg></a>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(a&&window.gtag)gtag('event','conversion',{{send_to:'{AW_WA_CLICK}',value:1.0,currency:'ILS',transport_type:'beacon'}});}});</script>
 </body>
 </html>
 '''
